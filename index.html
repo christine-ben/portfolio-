@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christine Benabdallah – Portfolio data analyst</title>
+<meta name="description" content="Portfolio de Christine Benabdallah, data analyst : projets, compétences et certificats.">
+<link rel="stylesheet" href="style.css">
+<script>
+  /* Applique tout de suite le thème choisi (évite un flash de couleur) */
+  try { if (localStorage.getItem("theme") === "beige") document.documentElement.dataset.theme = "beige"; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#apropos">Aller à la présentation</a>
+
+<!-- ===== MENU ===== -->
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#accueil">Christine Benabdallah</a>
+    <nav aria-label="Sommaire du portfolio">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#apropos">À propos</a></li>
+      </ul>
+    </nav>
+    <button class="btn contour petit theme-btn" id="theme-btn" type="button" aria-pressed="false" title="Changer de thème">☀ Beige</button>
+    <a class="btn petit" href="cv/CV_Christine_Benabdallah.pdf" download>Télécharger mon CV</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== ACCUEIL ===== -->
+  <section id="accueil" class="hero">
+    <span class="deco d1" aria-hidden="true"></span><span class="deco d2" aria-hidden="true"></span><span class="deco d3" aria-hidden="true"></span>
+    <div class="hero-texte">
+      <p class="salut">Salut, moi c'est</p>
+      <h1>Christine <span class="degrade">Benabdallah</span></h1>
+      <p class="role">Je suis <span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="accroche">Je transforme des données en réponses claires et je crée des pages web qui donnent envie d'être explorées.</p>
+      <p>
+        <a class="btn" href="#apropos">Me découvrir</a>
+        <a class="btn contour" href="cv/CV_Christine_Benabdallah.pdf" download>Télécharger mon CV</a>
+      </p>
+      <ul class="liens">
+        <li><a href="https://github.com/christine-ben" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lydia-ben/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:christinebenabdallah@gmail.com">Email</a></li>
+      </ul>
+    </div>
+    <figure class="photo">
+      <span class="ring" aria-hidden="true"></span>
+      <img src="images/photo.jpg" alt="Portrait illustré de Christine Benabdallah, souriante, cheveux longs blond doré, veste bleu marine">
+      <span class="chip c1" aria-hidden="true">📊 Analyse</span><span class="chip c2" aria-hidden="true">🐍 Python</span><span class="chip c3" aria-hidden="true">🗄️ SQL</span>
+    </figure>
+    <a class="scroll" href="#apropos" aria-label="Descendre">↓</a>
+  </section>
+
+  <!-- ===== À PROPOS ===== -->
+  <section id="apropos" class="bande sable">
+    <div class="a-propos">
+      <div class="about-text">
+        <p class="kicker">À propos</p>
+        <h2>Du développement web à la data, puis à l'IA</h2>
+        <p>Je suis en reconversion vers l'informatique, un domaine qui me passionne. J'aime comprendre comment les outils fonctionnent et m'en servir pour résoudre de vrais problèmes.</p>
+        <p>Je suis d'abord passée par le développement web, qui m'a appris la rigueur du code. Puis j'ai découvert la data : transformer des chiffres en décisions. Aujourd'hui, mon objectif est de me spécialiser en intelligence artificielle, avec ces deux bases.</p>
+        <p>Mon stage de data analyst m'a permis de tout mettre en pratique, de la préparation des données jusqu'aux recommandations.</p>
+        <p><a class="btn" href="cv/CV_Christine_Benabdallah.pdf" download>Télécharger mon CV</a></p>
+      </div>
+      <ol class="parcours" aria-label="Mon parcours">
+        <li><b>Développement web</b><span>Les bases du code et du design</span></li>
+        <li><b>Data</b><span>Analyser, visualiser, expliquer</span></li>
+        <li><b>Stage de data analyst</b><span>Mettre en pratique, de bout en bout</span></li>
+        <li><b>Intelligence artificielle</b><span>Mon prochain objectif</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ÉTAPES SUIVANTES : les sections Projets, Compétences, Certificats et Contact seront ajoutées ici -->
+
+</main>
+
+<footer>
+  <p>© 2026 Christine Benabdallah · <a href="#accueil">Haut de page</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

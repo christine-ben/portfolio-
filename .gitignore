@@ -1,0 +1,3 @@
+# Fichiers que Git doit ignorer (inutiles sur GitHub)
+Thumbs.db
+.DS_Store

@@ -12,7 +12,7 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#apropos">Aller à la présentation</a>
+<a class="skip" href="#projets">Aller aux projets</a>
 
 <!-- ===== MENU ===== -->
 <header class="top">
@@ -22,6 +22,10 @@
       <ul>
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#apropos">À propos</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#certificats">Certificats</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="btn contour petit theme-btn" id="theme-btn" type="button" aria-pressed="false" title="Changer de thème">☀ Beige</button>
@@ -40,7 +44,7 @@
       <p class="role">Je suis <span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
       <p class="accroche">Je transforme des données en réponses claires et je crée des pages web qui donnent envie d'être explorées.</p>
       <p>
-        <a class="btn" href="#apropos">Me découvrir</a>
+        <a class="btn" href="#projets">Voir mes projets</a>
         <a class="btn contour" href="cv/CV_Christine_Benabdallah.pdf" download>Télécharger mon CV</a>
       </p>
       <ul class="liens">
@@ -77,6 +81,14 @@
     </div>
   </section>
 
+  <!-- ===== PROJETS ===== -->
+  <section id="projets" class="bande clair">
+    <p class="kicker">Mon travail</p>
+    <h2>Projets</h2>
+    <p class="intro">Clique sur un projet pour découvrir le besoin, la démarche, les résultats et les limites.</p>
+    <div class="filtres" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    <div class="grille" id="liste"></div>
+  </section>
   <!-- ÉTAPES SUIVANTES : les sections Projets, Compétences, Certificats et Contact seront ajoutées ici -->
 
 </main>
@@ -85,6 +97,23 @@
   <p>© 2026 Christine Benabdallah · <a href="#accueil">Haut de page</a></p>
 </footer>
 
+<!-- ===== FENÊTRES (cachées tant qu'on ne clique pas) ===== -->
+<dialog id="detail" aria-labelledby="detail-titre">
+  <form method="dialog"><button class="fermer" aria-label="Fermer le projet">✕</button></form>
+  <div id="detail-contenu"></div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Image agrandie">
+  <form method="dialog"><button class="fermer" aria-label="Fermer l'image">✕</button></form>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
+  
+  
+  
+

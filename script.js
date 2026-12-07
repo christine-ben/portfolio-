@@ -1,19 +1,138 @@
 /*
-  FONCTIONNEMENT DU SITE (étape 1 : Accueil + À propos)
-  ----------------------------------------------------
-  Ce fichier fait bouger la page. Il y a 5 petites parties :
-    1. l'apparition en douceur des blocs
-    2. le menu qui s'allume selon la section visible
-    3. le texte "Je suis ..." qui s'écrit tout seul
-    4. l'effet "aimant" des boutons
-    5. le bouton de thème (sombre / beige)
+  FONCTIONNEMENT DU SITE
+  ----------------------
+  Il y a 5 petites parties :
+    1. les projets (cartes + fenêtre de détail)
+    2. les compétences (onglets)
+    3. les certificats (liste + aperçu)
+    4. l'image agrandie
+    5. le menu et l'apparition en douceur
 */
 
+// Petite aide : trouver un élément par son id
 const $ = id => document.getElementById(id);
 
+// Sécurité : empêche un texte d'être lu comme du code HTML
+function texte(t) {
+  return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
 
-/* ========== 1. APPARITION EN DOUCEUR ========== */
-// Un bloc "caché" devient visible quand on arrive dessus en faisant défiler la page
+// Les [[textes entre crochets]] deviennent jaunes (= à compléter)
+function texteAvecJaune(t) {
+  return texte(t).replace(/\[\[(.+?)\]\]/g, '<span class="todo">$1</span>');
+}
+
+
+/* ========== 1. LES PROJETS ========== */
+
+let categorieChoisie = "Tous";
+const categories = ["Tous", ...new Set(PROJETS.map(p => p.categorie))];
+
+// Dessine les filtres (Tous, Stage, Python...)
+function dessinerFiltres() {
+  categories.forEach(nom => {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = nom;
+    bouton.setAttribute("aria-pressed", nom === categorieChoisie);
+    bouton.addEventListener("click", () => {
+      categorieChoisie = nom;
+      $("filters").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === bouton));
+      dessinerProjets();
+    });
+    $("filters").appendChild(bouton);
+  });
+}
+
+// Dessine les cartes des projets (toutes pareilles, donc bien alignées)
+function dessinerProjets() {
+  let html = "";
+  PROJETS.forEach((projet, index) => {
+    if (categorieChoisie !== "Tous" && projet.categorie !== categorieChoisie) return;
+
+    // Quelle image montrer sur la carte ? (réglable dans data.js avec "vignette")
+    const reglage = projet.vignette || {};
+    const image = projet.images[reglage.image || 0];
+    const ajuste = reglage.ajuste || "contain";
+    const position = reglage.position || "center";
+    const numero = String(index + 1).padStart(2, "0");
+
+    html += `
+      <button class="carte" type="button" data-index="${index}">
+        <span class="apercu"><img src="images/${texte(image.fichier)}" alt="" loading="lazy" style="object-fit:${ajuste};object-position:${position}"></span>
+        <span class="carte-texte">
+          <span class="ligne-haut"><span class="etiquette">${texte(projet.categorie)}</span><span class="numero">${numero}</span></span>
+          <strong>${texte(projet.titre)}</strong>
+          <span class="impact">${texte(projet.impact)}</span>
+          <span class="voir">Voir le projet →</span>
+        </span>
+      </button>`;
+  });
+  $("liste").innerHTML = html;
+  apparaitre($("liste").querySelectorAll(".carte"));
+}
+
+// Un bloc de texte dans la fenêtre de détail
+function bloc(titre, contenu, classe) {
+  return `<div class="bloc ${classe || ""}"><h4>${titre}</h4><p>${texteAvecJaune(contenu)}</p></div>`;
+}
+
+// Ouvre la fenêtre de détail d'un projet
+function ouvrirProjet(index) {
+  const p = PROJETS[index];
+  const images = p.images.map(img => `
+    <figure>
+      <button class="zoom" data-src="images/${texte(img.fichier)}" data-legende="${texte(img.legende)}">
+        <img src="images/${texte(img.fichier)}" alt="${texte(img.legende)}" loading="lazy">
+      </button>
+      <figcaption>${texte(img.legende)}</figcaption>
+    </figure>`).join("");
+
+  $("detail-contenu").innerHTML = `
+    <span class="etiquette">${texte(p.categorie)}</span>
+    <h3 id="detail-titre">${texte(p.titre)}</h3>
+    <p class="impact">${texte(p.impact)}</p>
+    <p class="resume">${texteAvecJaune(p.resume)}</p>
+    <div class="blocs">
+      ${bloc("Le besoin", p.besoin)}
+      ${bloc("Les données", p.donnees)}
+      ${bloc("Ma démarche", p.demarche, "large")}
+      ${bloc("Résultats et impact", p.resultats, "large resultat")}
+      ${bloc("Limites et suites possibles", p.limites, "large")}
+      <div class="images">${images}</div>
+      <p class="outils">${p.outils.map(o => `<span>${texte(o)}</span>`).join("")}</p>
+      ${p.lien ? `<p class="lien-projet"><a href="${texte(p.lien.url)}" target="_blank" rel="noopener">${texte(p.lien.txt)}</a></p>` : ""}
+    </div>`;
+  $("detail").showModal();
+  $("detail").scrollTop = 0;
+}
+
+// Clic sur une carte = ouvrir le projet
+$("liste").addEventListener("click", e => {
+  const carte = e.target.closest(".carte");
+  if (carte) ouvrirProjet(Number(carte.dataset.index));
+});
+// Clic à côté de la fenêtre = la fermer
+$("detail").addEventListener("click", e => { if (e.target === $("detail")) $("detail").close(); });
+
+
+
+/* ========== 4. L'IMAGE AGRANDIE ========== */
+
+document.addEventListener("click", e => {
+  const bouton = e.target.closest(".zoom");
+  if (!bouton) return;
+  $("lb-img").src = bouton.dataset.src;
+  $("lb-img").alt = bouton.dataset.legende;
+  $("lb-cap").textContent = bouton.dataset.legende;
+  $("lightbox").showModal();
+});
+$("lightbox").addEventListener("click", e => { if (e.target === $("lightbox")) $("lightbox").close(); });
+
+
+/* ========== 5. MENU ET APPARITION EN DOUCEUR ========== */
+
+// Les éléments apparaissent doucement quand on arrive dessus
 const observateurApparition = new IntersectionObserver(entrees => {
   entrees.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("visible"); observateurApparition.unobserve(e.target); }
@@ -22,15 +141,13 @@ const observateurApparition = new IntersectionObserver(entrees => {
 
 function apparaitre(elements) {
   elements.forEach((el, i) => {
-    el.style.setProperty("--retard", (i % 6) * 70 + "ms");   // chaque bloc arrive un peu après le précédent
+    el.style.setProperty("--retard", (i % 6) * 70 + "ms");
     el.classList.add("cache");
     observateurApparition.observe(el);
   });
 }
-apparaitre(document.querySelectorAll(".parcours li, .about-text"));
 
-
-/* ========== 2. LE MENU S'ALLUME SELON LA SECTION ========== */
+// Le lien du menu de la section visible est mis en couleur
 const liensMenu = document.querySelectorAll(".top nav a");
 const observateurMenu = new IntersectionObserver(entrees => {
   entrees.forEach(e => {
@@ -40,12 +157,14 @@ const observateurMenu = new IntersectionObserver(entrees => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("main section").forEach(s => observateurMenu.observe(s));
 
+apparaitre(document.querySelectorAll(".parcours li, .about-text, .certs, .tabs"));
 
-/* ========== 3. LE TEXTE "JE SUIS ..." S'ÉCRIT TOUT SEUL ========== */
-const phrases = ["data analyst", "passionnée de données", "développeuse web"];   // à modifier si tu veux
+
+// Le texte "Je suis ..." s'écrit tout seul
+const phrases = ["data analyst", "passionnée de données", "développeuse web"];
 const zoneTexte = $("typed");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  zoneTexte.textContent = phrases[0];   // pas d'animation si la personne l'a demandé dans son système
+  zoneTexte.textContent = phrases[0];
 } else {
   let phrase = 0, lettres = 0, efface = false;
   (function ecrire() {
@@ -59,8 +178,8 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 
-/* ========== 4. EFFET "AIMANT" DES BOUTONS ========== */
-// Quand le curseur s'approche d'un bouton, il se soulève et se rapproche un peu
+// Effet "aimant" : les boutons se rapprochent du curseur et se soulèvent quand il est près
+const boutonsAimant = document.querySelectorAll(".btn, .liens a, .filtres button, .onglets button, .top nav a, .theme-btn");
 let attenteSouris = false;
 document.addEventListener("pointermove", e => {
   if (attenteSouris) return;
@@ -80,7 +199,7 @@ document.addEventListener("pointermove", e => {
 });
 
 
-/* ========== 5. BOUTON DE THÈME : sombre <-> beige ========== */
+/* ========== BOUTON DE THÈME : sombre <-> beige ========== */
 const boutonTheme = $("theme-btn");
 function afficherTheme() {
   const beige = document.documentElement.dataset.theme === "beige";
@@ -95,3 +214,9 @@ boutonTheme.addEventListener("click", () => {
   afficherTheme();
 });
 afficherTheme();
+
+
+/* ========== DÉMARRAGE ========== */
+dessinerFiltres();
+dessinerProjets();
+

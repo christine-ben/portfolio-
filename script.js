@@ -17,7 +17,7 @@ function texte(t) {
   return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-// Les [[textes entre crochets]] deviennent jaunes (= à compléter)
+// Les [[textes entre crochets]] deviennent jaunes 
 function texteAvecJaune(t) {
   return texte(t).replace(/\[\[(.+?)\]\]/g, '<span class="todo">$1</span>');
 }

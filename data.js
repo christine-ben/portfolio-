@@ -1,9 +1,7 @@
 /*
   CONTENU DU PORTFOLIO : PROJETS
   ------------------------------
-  C'est ici que tu modifies tes textes. Chaque projet est un bloc entre { }.
-  Pour ajouter un projet : copie un bloc, colle-le dans la liste (n'oublie pas la virgule
-  entre deux blocs), et change les textes.
+   Chaque projet est un bloc entre { }.
 
   Les champs d'un projet :
     titre, categorie  -> le titre et le filtre dans lequel il apparaît
@@ -13,7 +11,7 @@
     images            -> fichier (dans le dossier images/) + legende
     vignette          -> (facultatif) quelle image montrer sur la carte et comment la cadrer
     lien              -> (facultatif) un bouton vers GitHub
-  Les textes entre doubles crochets [[comme ceci]] s'affichent en jaune : ce sont les choses à compléter.
+ 
 */
 
 const PROJETS = [
@@ -352,3 +350,230 @@ const PROJETS = [
   }
 ];
 
+const CERTIFICATS = [
+  {
+    "fichier": "cert_dev_titre_integrateur.jpg",
+    "titre": "Développeur intégrateur web",
+    "detail": "Titre professionnel (RNCP niveau 5) · OpenClassrooms · 7 juin 2024",
+    "groupe": "Diplôme"
+  },
+  {
+    "fichier": "cert_dev_doranco.jpg",
+    "titre": "Technicien(ne) Support de Proximité Informatique",
+    "detail": "Attestation Doranco · 18 oct. – 24 déc. 2021 · 476 h",
+    "groupe": "Diplôme"
+  },
+  {
+    "fichier": "cert_analyse_exploratoire.jpg",
+    "titre": "Réalisez une analyse exploratoire de données",
+    "detail": "OpenClassrooms × ENSAE-ENSAI Formation continue · 17 août 2026",
+    "groupe": "Data"
+  },
+  {
+    "fichier": "cert_dbt.jpg",
+    "titre": "Initiez-vous à dbt Cloud pour la transformation de données",
+    "detail": "OpenClassrooms · 7 avril 2026",
+    "groupe": "Data"
+  },
+  {
+    "fichier": "cert_excel.jpg",
+    "titre": "Maîtrisez les fondamentaux d'Excel",
+    "detail": "OpenClassrooms · 11 août 2025",
+    "groupe": "Data"
+  },
+  {
+    "fichier": "cert_marketing.jpg",
+    "titre": "Analysez des données marketing",
+    "detail": "OpenClassrooms · 13 août 2025",
+    "groupe": "Data"
+  },
+  {
+    "fichier": "cert_python.jpg",
+    "titre": "Apprenez les bases du langage Python",
+    "detail": "OpenClassrooms · 24 novembre 2022",
+    "groupe": "Data"
+  },
+  {
+    "fichier": "cert_dev_html_css.jpg",
+    "titre": "Créez votre site web avec HTML5 et CSS3",
+    "detail": "OpenClassrooms · 13 novembre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_sass.jpg",
+    "titre": "Simplifiez-vous le CSS avec Sass",
+    "detail": "OpenClassrooms · 22 octobre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_javascript.jpg",
+    "titre": "Apprenez à programmer avec JavaScript",
+    "detail": "OpenClassrooms · 26 octobre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_js_dynamique.jpg",
+    "titre": "Créez des pages web dynamiques avec JavaScript",
+    "detail": "OpenClassrooms · 7 décembre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_react.jpg",
+    "titre": "Créez une application React complète",
+    "detail": "OpenClassrooms · 3 janvier 2024",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_redux.jpg",
+    "titre": "Utilisez le state manager Redux pour gérer l'état de vos applications",
+    "detail": "OpenClassrooms · 11 avril 2024",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_git.jpg",
+    "titre": "Gérez du code avec Git et GitHub",
+    "detail": "OpenClassrooms · 6 novembre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_terminal.jpg",
+    "titre": "Apprenez à utiliser la ligne de commande dans un terminal",
+    "detail": "OpenClassrooms · 13 novembre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_algorithmes.jpg",
+    "titre": "Découvrez le fonctionnement des algorithmes",
+    "detail": "OpenClassrooms · 25 octobre 2023",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_api_rest.jpg",
+    "titre": "Adoptez les API REST pour vos projets web",
+    "detail": "OpenClassrooms · 5 octobre 2021",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_test_interface.jpg",
+    "titre": "Testez l'interface de votre site",
+    "detail": "OpenClassrooms · 3 juin 2021",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_debogage.jpg",
+    "titre": "Déboguez l'interface de votre site internet",
+    "detail": "OpenClassrooms · 11 avril 2024",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_mise_en_ligne.jpg",
+    "titre": "Mettez en ligne votre site web",
+    "detail": "OpenClassrooms · 9 février 2024",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_seo_trafic.jpg",
+    "titre": "Augmentez votre trafic grâce au référencement naturel (SEO)",
+    "detail": "OpenClassrooms · 8 février 2024",
+    "groupe": "Développement web"
+  },
+  {
+    "fichier": "cert_dev_seo_optimiser.jpg",
+    "titre": "Optimisez le référencement de votre site (SEO) en améliorant ses performances techniques",
+    "detail": "OpenClassrooms · 11 avril 2024",
+    "groupe": "Développement web"
+  }
+];
+
+const COMPETENCES = [
+  {
+    "famille": "Data",
+    "couleur": "violet",
+    "items": [
+      {
+        "nom": "Python",
+        "desc": "pandas, matplotlib, statistiques"
+      },
+      {
+        "nom": "SQL / MySQL",
+        "desc": "modélisation, jointures, requêtes"
+      },
+      {
+        "nom": "Power BI",
+        "desc": "tableaux de bord et alertes"
+      },
+      {
+        "nom": "dbt / Snowflake",
+        "desc": "pipelines de transformation"
+      },
+      {
+        "nom": "Excel",
+        "desc": "tableaux de suivi et analyses"
+      },
+      {
+        "nom": "Restitution",
+        "desc": "rapports et présentations claires"
+      }
+    ]
+  },
+  {
+    "famille": "Développement web",
+    "couleur": "coral",
+    "items": [
+      {
+        "nom": "HTML / CSS / Sass",
+        "desc": "pages et animations"
+      },
+      {
+        "nom": "JavaScript",
+        "desc": "pages dynamiques"
+      },
+      {
+        "nom": "React",
+        "desc": "applications web"
+      },
+      {
+        "nom": "Node.js",
+        "desc": "bases du back-end"
+      },
+      {
+        "nom": "Git / GitHub",
+        "desc": "versions et suivi de projet"
+      },
+      {
+        "nom": "Figma",
+        "desc": "maquettes et design"
+      }
+    ]
+  },
+  {
+    "famille": "IA",
+    "couleur": "mint",
+    "items": [
+      {
+        "nom": "Machine learning",
+        "desc": "classification, régression"
+      },
+      {
+        "nom": "Clustering",
+        "desc": "ACP, K-Means, CAH"
+      },
+      {
+        "nom": "Détection d'anomalies",
+        "desc": "Isolation Forest, IQR"
+      },
+      {
+        "nom": "IA assistante",
+        "desc": "bien cadrer, comparer, relire"
+      },
+      {
+        "nom": "Données responsables",
+        "desc": "RGPD, rien d'envoyé à l'IA"
+      },
+      {
+        "nom": "Prochain objectif",
+        "desc": "me spécialiser en IA"
+      }
+    ]
+  }
+];

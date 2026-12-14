@@ -1,6 +1,7 @@
 /*
   FONCTIONNEMENT DU SITE
   ----------------------
+  Les textes sont dans data.js. Ce fichier-ci les affiche dans la page.
   Il y a 5 petites parties :
     1. les projets (cartes + fenêtre de détail)
     2. les compétences (onglets)
@@ -17,7 +18,7 @@ function texte(t) {
   return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
-// Les [[textes entre crochets]] deviennent jaunes 
+// Les [[textes entre crochets]] deviennent jaunes (= à compléter)
 function texteAvecJaune(t) {
   return texte(t).replace(/\[\[(.+?)\]\]/g, '<span class="todo">$1</span>');
 }
@@ -115,6 +116,56 @@ $("liste").addEventListener("click", e => {
 // Clic à côté de la fenêtre = la fermer
 $("detail").addEventListener("click", e => { if (e.target === $("detail")) $("detail").close(); });
 
+
+/* ========== 2. LES COMPÉTENCES ========== */
+
+function montrerCompetences(numero) {
+  const famille = COMPETENCES[numero];
+  $("stabs").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", i === numero));
+  $("skills").className = "skills " + famille.couleur;
+  $("skills").innerHTML = famille.items.map(c =>
+    `<div class="tuile"><strong>${texte(c.nom)}</strong><span>${texte(c.desc)}</span></div>`).join("");
+}
+
+COMPETENCES.forEach((famille, i) => {
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.setAttribute("role", "tab");
+  bouton.textContent = famille.famille;
+  bouton.addEventListener("click", () => montrerCompetences(i));
+  $("stabs").appendChild(bouton);
+});
+
+
+/* ========== 3. LES CERTIFICATS ========== */
+// Une grille de cartes, rangées par famille (Data, Développement web)
+
+function dessinerCertificats() {
+  const familles = [...new Set(CERTIFICATS.map(c => c.groupe))];
+  let html = "";
+  familles.forEach(famille => {
+    html += `<h3 class="famille">${texte(famille)}</h3><div class="grille-certifs">`;
+    CERTIFICATS.filter(c => c.groupe === famille).forEach(c => {
+      if (c.fichier) {
+        // certificat en image : clic = agrandir
+        html += `
+          <button class="certif zoom" type="button" data-src="images/${texte(c.fichier)}" data-legende="Certificat : ${texte(c.titre)}">
+            <span class="miniature"><img src="images/${texte(c.fichier)}" alt="Certificat : ${texte(c.titre)}" loading="lazy"></span>
+            <span class="certif-texte"><strong>${texte(c.titre)}</strong><small>${texteAvecJaune(c.detail)}</small><span class="voir">Agrandir →</span></span>
+          </button>`;
+      } else {
+        // certificat en PDF : clic = ouvrir le fichier
+        html += `
+          <a class="certif" href="${encodeURI(c.pdf)}" target="_blank" rel="noopener">
+            <span class="miniature pdf"><span>PDF</span></span>
+            <span class="certif-texte"><strong>${texte(c.titre)}</strong><small>${texteAvecJaune(c.detail)}</small><span class="voir">Ouvrir →</span></span>
+          </a>`;
+      }
+    });
+    html += `</div>`;
+  });
+  $("certs").innerHTML = html;
+}
 
 
 /* ========== 4. L'IMAGE AGRANDIE ========== */
@@ -219,4 +270,5 @@ afficherTheme();
 /* ========== DÉMARRAGE ========== */
 dessinerFiltres();
 dessinerProjets();
-
+montrerCompetences(0);
+dessinerCertificats();
